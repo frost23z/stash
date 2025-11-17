@@ -2,8 +2,6 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
 const config: Config = {
   title: 'Stash',
   tagline: 'Notes, tweaks, and cool finds',
@@ -14,15 +12,10 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // Set the production url of your site here
-  url: 'https://stash.example.com',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  url: 'https://stash.zayedbinhasan.me',
   baseUrl: '/',
-
-  // GitHub pages deployment config.
-  organizationName: 'frost23z', // Usually your GitHub org/user name.
-  projectName: 'stash', // Usually your repo name.
+  organizationName: 'frost23z',
+  projectName: 'stash',
 
   onBrokenLinks: 'throw',
 
