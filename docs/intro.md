@@ -19,6 +19,7 @@ This is a space for documenting:
 ## Why This Exists
 
 Writing things down helps me:
+
 - Organize my thoughts and learning
 - Create a reference for future me
 - Track my progress and experiments

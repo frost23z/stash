@@ -97,10 +97,12 @@ Replace `sdXY` with your root partition (e.g., `/dev/sda2` or `/dev/nvme0n1p2` f
 
 :::tip
 For encrypted partitions (LUKS), decrypt first:
+
 ```bash
 sudo cryptsetup luksOpen /dev/sdXY decrypted_root
 sudo mount /dev/mapper/decrypted_root /mnt
 ```
+
 :::
 
 Mount separate boot/EFI/home partitions if present:
@@ -118,12 +120,13 @@ for i in /dev /dev/pts /proc /sys /run; do sudo mount --bind $i /mnt$i; done
 ```
 
 :::info Why these mounts matter
+
 - `/dev` — Device files (hardware access)
 - `/dev/pts` — Pseudo-terminals (for terminal operations)
 - `/proc` — Process/kernel interface
 - `/sys` — System/hardware information
 - `/run` — Runtime data (package management)
-:::
+  :::
 
 Copy DNS config (use `--dereference` to copy the real file, not the symlink):
 
@@ -165,6 +168,7 @@ To reinstall all packages (slower but more thorough):
 :::caution
 This reinstalls every package. Very time-consuming (can take 1-2 hours). Use only as a last resort.
 :::
+
 ```bash
 apt reinstall $(dpkg -l | awk '/^ii/{print $2}')
 ```
@@ -219,6 +223,7 @@ System should boot normally with all data preserved.
 ## What Actually Worked
 
 After following these steps, the laptop came back to life:
+
 - ✅ Network (WiFi + LAN) fully functional
 - ✅ Touchpad responding
 - ✅ All user files and settings intact
@@ -286,6 +291,7 @@ Happens when `/dev/pts` or `/proc` weren't bind mounted properly.
 **Solution:**
 
 Exit chroot and unmount:
+
 ```bash
 exit
 sudo umount -lf /mnt/dev/pts 2>/dev/null
@@ -359,11 +365,13 @@ update-grub
 ## When This Method Works (and When It Doesn't)
 
 **This approach works great for:**
+
 - Corrupted system libraries/drivers
 - Broken login/display managers
 - Need to preserve `/home` and user data
 
 **Don't use this for:**
+
 - Simple app misconfigurations → just edit the config file
 - Failing hard drives → focus on data recovery (`ddrescue`)
 - Forgotten passwords → use recovery mode
@@ -382,4 +390,4 @@ This repair took about an hour and saved all the user's data. Sometimes the old-
 
 ---
 
-*This works for Ubuntu-based systems (Kubuntu, Xubuntu, etc.) — replace `ubuntu-desktop` with `kubuntu-desktop` or `xubuntu-desktop` as needed.*
+_This works for Ubuntu-based systems (Kubuntu, Xubuntu, etc.) — replace `ubuntu-desktop` with `kubuntu-desktop` or `xubuntu-desktop` as needed._

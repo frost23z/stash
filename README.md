@@ -23,6 +23,8 @@ Install dependencies:
 npm install
 ```
 
+> **Note:** A pre-commit hook is set up automatically via [Lefthook](https://github.com/evilmartians/lefthook). It runs Prettier and ESLint before each commit.
+
 Start the local development server:
 
 ```bash

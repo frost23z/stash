@@ -1,21 +1,21 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     groups:
       docusaurus:
         patterns:
-          - "@docusaurus/*"
+          - '@docusaurus/*'
       react:
         patterns:
-          - "react"
-          - "react-dom"
+          - 'react'
+          - 'react-dom'
       utilities:
         patterns:
-          - "*"
+          - '*'
         exclude-patterns:
-          - "@docusaurus/*"
-          - "react"
-          - "react-dom"
+          - '@docusaurus/*'
+          - 'react'
+          - 'react-dom'
