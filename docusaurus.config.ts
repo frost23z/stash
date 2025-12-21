@@ -1,5 +1,6 @@
 import type * as Preset from '@docusaurus/preset-classic'
 import type { Config } from '@docusaurus/types'
+import 'dotenv/config'
 import { themes as prismThemes } from 'prism-react-renderer'
 
 const config: Config = {
@@ -9,7 +10,7 @@ const config: Config = {
 
     // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
     future: {
-        v4: true // Improve compatibility with the upcoming Docusaurus v4
+        v4: true
     },
 
     url: 'https://stash.zayedbinhasan.me',
@@ -19,9 +20,6 @@ const config: Config = {
 
     onBrokenLinks: 'throw',
 
-    // Even if you don't use internationalization, you can use this field to set
-    // useful metadata like html lang. For example, if your site is Chinese, you
-    // may want to replace "en" with "zh-Hans".
     i18n: {
         defaultLocale: 'en',
         locales: ['en']
@@ -33,7 +31,7 @@ const config: Config = {
             {
                 docs: {
                     sidebarPath: './sidebars.ts',
-                    // Remove this to remove the "edit this page" links.
+                    // Remove this to remove the "Edit this page" links.
                     editUrl: 'https://github.com/frost23z/stash/tree/main/'
                 },
                 blog: {
@@ -42,7 +40,7 @@ const config: Config = {
                         type: ['rss', 'atom'],
                         xslt: true
                     },
-                    // Remove this to remove the "edit this page" links.
+                    // Remove this to remove the "Edit this page" links.
                     editUrl: 'https://github.com/frost23z/stash/tree/main/',
                     // Useful options to enforce blogging best practices
                     onInlineTags: 'warn',
@@ -56,11 +54,24 @@ const config: Config = {
         ]
     ],
 
+    markdown: {
+        mermaid: true
+    },
+    themes: ['@docusaurus/theme-mermaid'],
+
     themeConfig: {
-        // Replace with your project's social card
-        image: 'img/social-card.svg',
         colorMode: {
             respectPrefersColorScheme: true
+        },
+        image: 'img/social-card.svg',
+        metadata: [
+            { name: 'algolia-site-verification', content: 'D2D326F6E8B59369' }
+        ],
+        docs: {
+            sidebar: {
+                hideable: true,
+                autoCollapseCategories: true
+            }
         },
         navbar: {
             title: 'Stash',
@@ -78,10 +89,23 @@ const config: Config = {
                 { to: '/blog', label: 'Blog', position: 'left' },
                 {
                     href: 'https://github.com/frost23z/stash',
-                    label: 'GitHub',
-                    position: 'right'
+                    position: 'right',
+                    className: 'header-github-link',
+                    'aria-label': 'GitHub repository'
                 }
-            ]
+            ],
+            hideOnScroll: true
+        },
+        prism: {
+            theme: prismThemes.github,
+            darkTheme: prismThemes.dracula
+        },
+        algolia: {
+            appId: process.env.ALGOLIA_APP_ID,
+            apiKey: process.env.ALGOLIA_SEARCH_API_KEY,
+            indexName: process.env.ALGOLIA_INDEX_NAME,
+            contextualSearch: true,
+            searchPagePath: 'search'
         },
         footer: {
             style: 'dark',
@@ -109,11 +133,7 @@ const config: Config = {
                     ]
                 }
             ],
-            copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`
-        },
-        prism: {
-            theme: prismThemes.github,
-            darkTheme: prismThemes.dracula
+            copyright: `Copyright © ${new Date().getFullYear()} Shaiekh Zayed Bin Hasan. Built with Docusaurus.`
         }
     } satisfies Preset.ThemeConfig
 }
