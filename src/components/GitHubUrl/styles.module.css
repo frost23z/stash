@@ -1,0 +1,84 @@
+.githubLink {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: 0.5rem;
+    color: var(--ifm-navbar-link-color);
+    text-decoration: none;
+    font-feature-settings: 'kern', 'liga';
+    -webkit-font-smoothing: antialiased;
+    transition: color var(--ifm-transition-fast)
+        var(--ifm-transition-timing-default);
+}
+
+/* Hide duplicate in sidebar menu items (only show in brand area) */
+:global(.navbar-sidebar__items) .githubLink:not(.sidebar) {
+    display: none;
+}
+
+.githubLink:hover {
+    color: var(--ifm-navbar-link-hover-color);
+    text-decoration: none;
+}
+
+.icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+}
+
+.repoInfo {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    line-height: 100%;
+}
+
+.label {
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.stats {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.65rem;
+    opacity: 0.8;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 1;
+}
+
+.statIcon {
+    display: block;
+    font-size: 0.8rem;
+    position: relative;
+    bottom: 1.5px;
+}
+
+.statText {
+    font-size: 0.65rem;
+}
+
+/* Hide GitHub link in navbar below 550px */
+@media (max-width: 550px) {
+    .githubLink:not(.sidebar) {
+        display: none;
+    }
+}
+
+/* Sidebar variant */
+.sidebar {
+    margin-left: auto;
+    border-radius: var(--ifm-global-radius);
+}

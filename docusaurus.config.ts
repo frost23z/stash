@@ -88,10 +88,14 @@ const config: Config = {
                 },
                 { to: '/blog', label: 'Blog', position: 'left' },
                 {
-                    href: 'https://github.com/frost23z/stash',
+                    type: 'search',
+                    position: 'right'
+                },
+                {
+                    type: 'custom-gitHubUrl',
                     position: 'right',
-                    className: 'header-github-link',
-                    'aria-label': 'GitHub repository'
+                    owner: 'frost23z',
+                    repo: 'stash'
                 }
             ],
             hideOnScroll: true
