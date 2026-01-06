@@ -61,6 +61,10 @@ export default defineConfig([
         files: ['**/*.css'],
         plugins: { css },
         language: 'css/css',
-        extends: ['css/recommended']
+        extends: ['css/recommended'],
+        rules: {
+            'css/no-invalid-properties': 'off', // Docusaurus uses custom CSS variables
+            'css/no-important': 'off'
+        }
     }
 ])
