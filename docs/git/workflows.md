@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 9
 sidebar_label: Workflows
 description: Team collaboration patterns—feature branches, Gitflow, trunk-based development, and commit conventions.
 ---
@@ -156,6 +156,8 @@ git push origin main
 
 ### Conventional Commits
 
+[Conventional Commits](https://www.conventionalcommits.org/) is a specification for adding human and machine-readable meaning to commit messages. Many tools can parse these messages to automatically generate changelogs, determine semantic version bumps, and trigger CI/CD pipelines.
+
 ```text
 <type>(<scope>): <description>
 
@@ -177,6 +179,11 @@ Types:
 | `chore`    | Build, tooling, dependencies |
 | `perf`     | Performance improvement      |
 | `ci`       | CI configuration             |
+| `revert`   | Reverting a previous commit  |
+
+:::tip Breaking Changes
+Append `!` after the type/scope to indicate a breaking change: `feat(api)!: remove deprecated endpoints`. You can also add `BREAKING CHANGE:` in the footer.
+:::
 
 Examples:
 

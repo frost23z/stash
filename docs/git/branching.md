@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 sidebar_label: Branching & Merging
 description: Creating branches, merging changes, rebasing commits, and managing parallel development.
 ---
@@ -105,14 +105,14 @@ git merge --abort
 
 Git selects a merge strategy automatically, but you can specify one with `-s`:
 
-| Strategy    | Use Case                                                     |
-| ----------- | ------------------------------------------------------------ |
-| `ort`       | Default for two branches (replaced `recursive` in Git 2.33+) |
-| `recursive` | Legacy default, now redirects to `ort`                       |
-| `resolve`   | Simple 3-way merge, doesn't handle renames                   |
-| `octopus`   | Merging more than two branches (no conflicts allowed)        |
-| `ours`      | Keep only our changes, ignore theirs entirely                |
-| `subtree`   | Merge a project into a subdirectory                          |
+| Strategy    | Use Case                                                                  |
+| ----------- | ------------------------------------------------------------------------- |
+| `ort`       | Default for two branches since Git 2.33 (faster, better rename detection) |
+| `recursive` | Legacy default, now redirects to `ort`                                    |
+| `resolve`   | Simple 3-way merge, doesn't handle renames                                |
+| `octopus`   | Merging more than two branches (no conflicts allowed)                     |
+| `ours`      | Keep only our changes, ignore theirs entirely                             |
+| `subtree`   | Merge a project into a subdirectory                                       |
 
 **Strategy options** (with `-X`):
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 sidebar_label: Basic Commands
 description: Essential Git commands for daily development—setup, staging, committing, and inspecting history.
 ---
@@ -148,6 +148,14 @@ git restore --staged <file>         # Git 2.23+
 git reset HEAD <file>               # Old way
 ```
 
+:::warning Interactive Staging
+When using `git add -p`, remember that `e` (edit) mode requires understanding diff syntax. The hunk will open in your editor where you can:
+
+- Delete lines starting with `+` to not stage those additions
+- Remove the `-` prefix (leaving a space) to not stage those deletions
+- Never modify context lines (lines starting with space)
+  :::
+
 ## Committing
 
 Commits are the building blocks of "save points" within Git's version control. Each commit is a snapshot of your entire repository at a specific point in time.
@@ -183,7 +191,7 @@ o ← o ← o ← o ← o  (each commit points to its parent)
 
 Commit messages should be short, descriptive, and tell a story. When looking through your repository's history, you'll be guided by commit messages.
 
-**Use present tense and be directive:**
+**Use present tense and imperative mood:**
 
 ```bash
 # Good examples
@@ -196,6 +204,14 @@ git commit -m "fixed stuff"          # Too vague
 git commit -m "WIP"                  # Not descriptive
 git commit -m "asdf"                 # Meaningless
 ```
+
+:::tip Atomic Commits
+Each commit should represent **one logical change**. If you find yourself using "and" in your commit message ("Add login _and_ fix header"), consider splitting it into two commits. This makes it easier to:
+
+- Review changes
+- Revert specific changes if needed
+- Understand the project's history
+  :::
 
 :::warning
 Never amend commits that have been pushed to shared branches! Amending changes the commit hash, which causes problems for collaborators.

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 sidebar_label: Working with Remotes
 description: Collaborating through remote repositories—fetching, pulling, pushing, and fork workflows.
 ---
@@ -148,6 +148,10 @@ git push -f
 # Force with lease (SAFER - fails if remote changed)
 git push --force-with-lease
 ```
+
+:::caution Limitation of --force-with-lease
+`--force-with-lease` only protects against changes you haven't fetched. If you run `git fetch` followed by `git push --force-with-lease`, you could still overwrite a colleague's work because your local tracking ref is now up-to-date. The safest approach is `--force-with-lease=<ref>:<expected-value>` or simply avoiding force push on shared branches.
+:::
 
 :::warning When Force Push Goes Wrong
 Imagine you and a colleague both have the same branch. They push a commit you don't have. If you force push, their commit is **lost** on the remote.

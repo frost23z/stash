@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 sidebar_label: Data Model
 description: Understanding Git's internal structure—objects, references, and the directed acyclic graph.
 ---
@@ -12,7 +12,14 @@ Understanding this data model transforms commands from magic incantations into l
 
 ## Object Types
 
-Git stores everything as **content-addressed objects** identified by SHA-1 hash. The whole system is about managing these objects.
+Git stores everything as **content-addressed objects** identified by SHA-1 hash. There are four object types:
+
+| Type       | Purpose                                     |
+| ---------- | ------------------------------------------- |
+| **Blob**   | File contents (raw bytes)                   |
+| **Tree**   | Directory structure (maps names to objects) |
+| **Commit** | Snapshot with metadata (author, message)    |
+| **Tag**    | Annotated reference to a commit             |
 
 ### Blob (Binary Large Object)
 
@@ -100,6 +107,33 @@ Second commit
 ```
 
 **Key insight**: A commit doesn't store diffs. It stores a pointer to a complete snapshot (the root tree). Git computes diffs on the fly when needed.
+
+### Tag (Annotated Reference)
+
+An annotated tag is an object that points to a commit with additional metadata:
+
+```text
+tag = {
+    object: hash,           // The commit being tagged
+    type: "commit",         // Object type being tagged
+    tag: string,            // Tag name (e.g., "v1.0.0")
+    tagger: string,         // Who created the tag
+    message: string         // Tag annotation/description
+}
+```
+
+Lightweight tags are simply refs (not objects)—they point directly to a commit without additional metadata.
+
+```bash
+# View an annotated tag object
+$ git cat-file -p v1.0.0
+object 0576e342a9a06a9142bf0a3c1d4e2d3f8a9b0c1d
+type commit
+tag v1.0.0
+tagger Jane Doe <jane@example.com> 1609459200 +0000
+
+Release version 1.0.0
+```
 
 ## Content Addressing
 
@@ -211,10 +245,17 @@ type tree = map<string, tree | blob>
 type commit = struct {
     parents: array<commit>
     author: string
+    committer: string
     message: string
     snapshot: tree
 }
-type object = blob | tree | commit
+type tag = struct {
+    object: commit
+    name: string
+    tagger: string
+    message: string
+}
+type object = blob | tree | commit | tag
 
 // All objects stored by hash
 objects = map<string, object>
@@ -241,7 +282,7 @@ When you run `git init`, Git creates a hidden `.git` folder. Here's what's insid
 
 | Directory       | Purpose                                                                     |
 | --------------- | --------------------------------------------------------------------------- |
-| `objects/`      | All Git data—commits, trees, blobs (content-addressed storage)              |
+| `objects/`      | All Git data—commits, trees, blobs, tags (content-addressed storage)        |
 | `refs/`         | Branch and tag pointers (`refs/heads/` for branches, `refs/tags/` for tags) |
 | `refs/remotes/` | Remote tracking branches                                                    |
 | `hooks/`        | Scripts triggered by Git events (pre-commit, post-merge, etc.)              |

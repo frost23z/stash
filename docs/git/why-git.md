@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 3
 sidebar_label: Why Git?
 description: What makes Git different, and why it has become the industry standard for version control.
 ---
@@ -31,6 +31,10 @@ Git uses **SHA-1 hashes**—a 40-character hexadecimal string calculated from th
 ```text
 24b9da6552252987aa493b52f8696cd6d3b00373
 ```
+
+:::note SHA-256 Transition
+Git is transitioning to SHA-256 for improved security. SHA-1 remains the default, but SHA-256 support is available in Git 2.29+ with the `--object-format=sha256` flag during repository initialization.
+:::
 
 You'll see these hash values everywhere in Git because it stores everything by the hash value of its contents, not by filename. This means:
 

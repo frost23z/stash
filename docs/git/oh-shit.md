@@ -1,14 +1,14 @@
 ---
-sidebar_position: 10
-sidebar_label: Emergency Fixes
+sidebar_position: 11
+sidebar_label: Emergency Recovery
 description: Quick solutions for common Git disasters—recover commits, undo mistakes, and escape bad situations.
 ---
 
-# Oh Shit, Git!
+# Emergency Recovery
 
 Quick fixes for common Git disasters. When things go wrong, don't panic!
 
-:::info This is a Reference
+:::tip This is a Reference
 For conceptual understanding of undo operations, see [Undoing Changes](./undoing.md). This page is for quick copy-paste solutions when you're in trouble.
 :::
 

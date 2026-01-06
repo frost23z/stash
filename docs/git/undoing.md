@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 sidebar_label: Undoing Changes
 description: How to undo mistakes—restoring files, resetting commits, reverting changes, and using the reflog.
 ---
@@ -137,8 +137,8 @@ git reset --hard HEAD@{2}
 git checkout HEAD@{5}
 ```
 
-:::tip
-Reflog keeps entries for ~90 days. It's local only (not shared).
+:::tip Reflog Retention
+By default, reflog entries expire after 90 days (or 30 days for unreachable commits). This is configurable via `gc.reflogExpire` and `gc.reflogExpireUnreachable`. The reflog is local only—it's never shared with remotes.
 :::
 
 ## Common Recovery Scenarios
@@ -239,8 +239,14 @@ git stash clear
 git stash branch <branch-name>
 ```
 
-:::info Stash Stack
-Stashes are stored in **stack order** (`stash@{0}` is the most recent). Always check `git stash list` before popping or applying to avoid surprises.
+:::info How the Stash Works
+Stashes are stored in a **stack** (`stash@{0}` is the most recent). Under the hood, stashes are actually commits—Git creates special commits that store your working directory and index state. This is why you can even create branches from stashes.
+
+```bash
+# See stash as commits
+git log --oneline stash@{0}
+```
+
 :::
 
 ### Stash Use Cases

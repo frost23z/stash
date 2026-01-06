@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 10
 sidebar_label: Advanced Topics
 description: Power features—interactive staging, rewriting history, worktrees, submodules, hooks, and optimization.
 ---
@@ -80,22 +80,33 @@ git filter-repo --email-callback '
 
 ## Worktrees
 
-Work on multiple branches simultaneously:
+Work on multiple branches simultaneously without stashing or committing:
 
 ```bash
-# Create worktree
+# Create worktree for a branch
 git worktree add ../feature-branch feature
+git worktree add -b new-branch ../new-branch    # Create new branch
 
 # List worktrees
 git worktree list
 
 # Remove worktree
 git worktree remove ../feature-branch
+
+# Prune stale worktree info
+git worktree prune
 ```
+
+:::tip When to Use Worktrees
+
+- Reviewing a PR while keeping your current work untouched
+- Running tests on one branch while developing on another
+- Comparing behavior between branches side-by-side
+  :::
 
 ## Submodules
 
-Include other repositories within yours:
+Include other repositories within yours. Submodules pin to a specific commit of the external repo.
 
 ```bash
 # Add submodule
@@ -108,13 +119,22 @@ git clone --recurse-submodules <url>
 git submodule init
 git submodule update
 
-# Update all submodules
+# Update all submodules to latest remote commits
 git submodule update --remote
 
 # Remove submodule
 git submodule deinit <path>
 git rm <path>
+rm -rf .git/modules/<path>          # Clean up .git directory
 ```
+
+:::warning Submodule Gotchas
+
+- Submodules point to specific commits, not branches. You must explicitly update them.
+- After `git pull`, run `git submodule update` to sync submodules.
+- Collaborators need `--recurse-submodules` or must run `submodule init` and `update`.
+- Consider alternatives like Git subtree or package managers for simpler workflows.
+  :::
 
 ## Hooks
 
@@ -146,8 +166,19 @@ fi
 npm run lint
 ```
 
-:::tip
-Use [Husky](https://typicode.github.io/husky/) or [Lefthook](https://github.com/evilmartians/lefthook) for team-shared hooks.
+:::tip Sharing Hooks
+Hooks in `.git/hooks/` are not version-controlled. Use [Husky](https://typicode.github.io/husky/) (Node.js) or [Lefthook](https://github.com/evilmartians/lefthook) (any language) to share hooks with your team via the repository.
+
+```bash
+# With Lefthook (example lefthook.yml)
+pre-commit:
+  commands:
+    lint:
+      run: npm run lint
+    test:
+      run: npm test
+```
+
 :::
 
 ## Searching
@@ -180,7 +211,7 @@ git log -G "regex"                 # Commits matching regex
 
 ## Bisect
 
-Binary search for bug-introducing commit:
+Binary search for bug-introducing commit. This is invaluable when you know something broke but don't know which commit caused it.
 
 ```bash
 # Start bisect
@@ -198,10 +229,19 @@ git bisect good                    # or
 git bisect bad
 
 # Repeat until found
+# Git will tell you: "<hash> is the first bad commit"
 
-# End bisect
+# End bisect (return to original HEAD)
 git bisect reset
 ```
+
+:::tip Bisect in Practice
+Before starting bisect, have a reliable way to test for the bug. This could be:
+
+- Running a specific test: `npm test -- --grep "auth"`
+- Checking if a file contains certain code
+- Running your app and checking behavior manually
+  :::
 
 ### Automated Bisect
 
@@ -212,7 +252,7 @@ git bisect run npm test            # Or any command
 
 ## Partial Clone
 
-For large repositories:
+For large repositories, you can reduce initial clone time and disk usage:
 
 ```bash
 # Blobless clone (download blobs on demand)
@@ -221,10 +261,22 @@ git clone --filter=blob:none <url>
 # Treeless clone (even sparser)
 git clone --filter=tree:0 <url>
 
-# Shallow clone
+# Shallow clone (limited history)
 git clone --depth 1 <url>
 git fetch --unshallow              # Get full history later
 ```
+
+:::info Sparse Checkout
+For monorepos where you only need certain directories:
+
+```bash
+git clone --filter=blob:none --sparse <url>
+cd repo
+git sparse-checkout set path/to/needed/dir
+```
+
+This downloads only the files you need, significantly reducing disk usage.
+:::
 
 ## Maintenance Commands
 

@@ -1,15 +1,15 @@
 ---
-sidebar_position: 2
+sidebar_position: 1
 sidebar_label: Git
 description: A comprehensive guide to Git—from foundational concepts to advanced workflows.
 ---
 
 # Git
 
-Git is a distributed version control system that tracks changes to files as a series of **snapshots**. Unlike other VCS tools, Git's underlying design is built on a **Directed Acyclic Graph (DAG)** of content-addressed objects.
+Git is a **distributed version control system** that tracks changes to files as a series of **snapshots**. Unlike other VCS tools, Git's underlying design is built on a **Directed Acyclic Graph (DAG)** of content-addressed objects.
 
 :::tip Key Insight
-Git's interface may seem complex, but its underlying data model is elegant. Understanding the data model makes commands intuitive rather than magical incantations.
+Git's interface may seem complex, but its underlying data model is elegant. Understanding the data model transforms commands from mysterious incantations into logical operations on a graph.
 :::
 
 ## Git vs GitHub
@@ -29,11 +29,11 @@ Git is the _tool_. GitHub (and GitLab, Bitbucket) are _platforms_ that host Git 
 
 ## How to Use This Guide
 
-**If you're new to Git**: Start from the beginning. The concepts build on each other—understanding the data model makes everything else click.
+**If you're new to Git**: Start with [Version Control](./vcs.md), then proceed through the concepts in order. Understanding the data model makes everything else click.
 
 **If you know Git basics**: Jump to the section you need. Each topic is self-contained enough to reference independently.
 
-**If you're in trouble**: Go straight to [Emergency Fixes](./oh-shit.md) for quick solutions.
+**If you're in trouble**: Go straight to [Emergency Recovery](./oh-shit.md) for quick solutions.
 
 import DocCardList from '@theme/DocCardList';
 

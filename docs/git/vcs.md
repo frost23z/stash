@@ -1,6 +1,6 @@
 ---
-sidebar_position: 1
-sidebar_label: Version Control Systems
+sidebar_position: 2
+sidebar_label: Version Control
 description: What is version control, why it matters, and the evolution from local to distributed systems.
 ---
 
@@ -27,11 +27,11 @@ Before diving deeper, let's establish core terms:
 | Term           | Definition                                                                                            |
 | -------------- | ----------------------------------------------------------------------------------------------------- |
 | **Repository** | A storage location containing all files, history, and metadata for a project (includes `.git` folder) |
-| **Commit**     | A snapshot of your project at a specific point in time                                                |
-| **Branch**     | An independent line of development, allowing parallel work                                            |
+| **Commit**     | A snapshot of your project at a specific point in time, with metadata (author, date, message)         |
+| **Branch**     | An independent line of development, allowing parallel work without affecting other branches           |
 | **Merge**      | Combining changes from one branch into another                                                        |
-| **Clone**      | Creating a complete copy of a repository (including full history)                                     |
-| **Remote**     | A repository hosted elsewhere (server, cloud) that you sync with                                      |
+| **Clone**      | Creating a complete copy of a repository, including all history and branches                          |
+| **Remote**     | A repository hosted elsewhere (server, cloud) that you synchronize with                               |
 
 :::info Repository = Project
 A repository represents **one project**. Usually, each project has one repo. A repo is a normal project directory **with a hidden `.git` folder** that stores Git's tracking and version history data.
