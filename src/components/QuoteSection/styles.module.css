@@ -1,0 +1,20 @@
+/* ===== Quote Section ===== */
+.quote {
+    padding: 3rem 2rem;
+    background: var(--ifm-color-emphasis-100);
+}
+
+.quote blockquote {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    border: none;
+    padding: 0;
+}
+
+.quote blockquote p {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--ifm-color-emphasis-700);
+    margin: 0;
+}

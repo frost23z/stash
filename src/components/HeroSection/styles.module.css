@@ -1,0 +1,254 @@
+/* ===== Hero Section ===== */
+.hero {
+    padding: 4rem 2rem;
+    background: linear-gradient(
+        135deg,
+        var(--ifm-background-color) 0%,
+        var(--ifm-color-emphasis-100) 100%
+    );
+}
+
+.heroContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.greeting {
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.9rem;
+    color: var(--ifm-color-primary);
+    opacity: 0.9;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.cursor {
+    color: var(--ifm-color-primary);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.tagline {
+    font-size: 1.25rem;
+    color: var(--ifm-color-emphasis-700);
+    margin: 0;
+    font-weight: 500;
+}
+
+.description {
+    font-size: 1rem;
+    color: var(--ifm-color-emphasis-600);
+    line-height: 1.7;
+    margin: 0.5rem 0 1rem;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.primaryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    background: var(--ifm-color-primary);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.primaryBtn:hover {
+    background: var(--ifm-color-primary-dark);
+    color: white;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.btnIcon {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.primaryBtn:hover .btnIcon {
+    transform: translateX(4px);
+}
+
+.secondaryBtn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.875rem 1.5rem;
+    background: transparent;
+    color: var(--ifm-color-emphasis-700);
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.secondaryBtn:hover {
+    border-color: var(--ifm-color-primary);
+    color: var(--ifm-color-primary);
+    text-decoration: none;
+}
+
+/* ===== Terminal Visual ===== */
+.heroVisual {
+    display: flex;
+    justify-content: center;
+}
+
+.terminal {
+    width: 100%;
+    max-width: 420px;
+    background: #1e1e1e;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.terminalHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #2d2d2d;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot[data-color='red'] {
+    background: #ff5f56;
+}
+
+.dot[data-color='yellow'] {
+    background: #ffbd2e;
+}
+
+.dot[data-color='green'] {
+    background: #27ca40;
+}
+
+.terminalTitle {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    font-family: var(--ifm-font-family-monospace);
+}
+
+.terminalBody {
+    padding: 1.25rem;
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #d4d4d4;
+}
+
+.terminalBody code {
+    background: none;
+    padding: 0;
+    border: none;
+}
+
+.prompt {
+    color: var(--ifm-color-primary);
+    margin-right: 0.5rem;
+}
+
+.output {
+    color: #888;
+}
+
+.success {
+    color: #27ca40;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 996px) {
+    .heroContent {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .heroText {
+        align-items: center;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .heroVisual {
+        order: -1;
+    }
+
+    .terminal {
+        max-width: 360px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .primaryBtn,
+    .secondaryBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}

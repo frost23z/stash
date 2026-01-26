@@ -119,7 +119,7 @@ const config: Config = {
                     items: [
                         {
                             label: 'Notes',
-                            to: '/docs/intro'
+                            to: '/docs/about'
                         },
                         {
                             label: 'Blog',
